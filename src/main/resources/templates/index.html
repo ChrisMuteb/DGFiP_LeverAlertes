@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Saisie de Dossier</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white p-3">
+            <h5 class="mb-0"><i class="bi bi-file-earmark-plus me-2"></i>Saisie d'Informations</h5>
+        </div>
+        <div class="card-body p-4">
+            <form th:action="@{/enregistrer}" th:object="${record}" method="post">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Prénom</label>
+                        <input type="text" th:field="*{firstName}" class="form-control" placeholder="Entrez le prénom" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Nom</label>
+                        <input type="text" th:field="*{lastName}" class="form-control" placeholder="Entrez le nom" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">SPI</label>
+                        <input type="text" th:field="*{spi}" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">SIREN</label>
+                        <input type="text" th:field="*{siren}" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">SHON</label>
+                        <input type="text" th:field="*{shon}" class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">DAT</label>
+                        <input type="date" th:field="*{dat}" class="form-control">
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-flex gap-3">
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-check-lg me-1"></i> Enregistrer
+                    </button>
+
+                    <button type="button" class="btn btn-outline-warning" data-bs-toggle="modal" data-bs-target="#alertModal">
+                        <i class="bi bi-exclamation-triangle me-1"></i> Lever Alerte
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="alertModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning">
+                <h5 class="modal-title">Lever l'Alerte</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>Type d'alerte :</h6>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="alertType" id="alerte3" value="3" checked>
+                    <label class="form-check-label" for="alerte3">Alerte-3</label>
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="radio" name="alertType" id="alerte1" value="1">
+                    <label class="form-check-label" for="alerte1">Alerte-1</label>
+                </div>
+
+                <div id="extraFields" style="display: none;" class="border-top pt-3">
+                    <div class="mb-3">
+                        <label class="form-label">SPI (Editable)</label>
+                        <input type="text" id="modalSpi" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">SIREN (Editable)</label>
+                        <input type="text" id="modalSiren" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-warning" id="btnConfirmer">Confirmer la Levée</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content border-success">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">Alerte Levée</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <i class="bi bi-check-circle-fill text-success" style="font-size: 3rem;"></i>
+                <p class="mt-3">L'alerte a été levée avec succès pour les identifiants :</p>
+                <h4 id="concatenatedResult" class="text-primary"></h4>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-success" data-bs-dismiss="modal">Fermer</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
